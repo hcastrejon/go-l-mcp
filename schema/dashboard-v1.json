@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://go-l.io/schema/dashboard-v1.json",
+  "title": "go-l.dashboard/1",
+  "description": "Closed catalog of declarative components for a go-l dashboard. Everything is data: no field accepts HTML, JavaScript, styles or resource URLs. Keywords for string lengths count Unicode code points in JSON Schema and UTF-16 units in the go-l validator; the validator is the source of truth. The cross-field rules listed in x-go-l-cross-field-rules cannot be expressed in JSON Schema and are enforced only by the validator (get_catalog, validate_dashboard and create_golive).",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "go-l.dashboard/1"
+    },
+    "title": {
+      "$ref": "#/$defs/label"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 48,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "components"
+  ],
+  "additionalProperties": false,
+  "x-go-l-limits": {
+    "components": 48,
+    "series": 8,
+    "points": 200,
+    "slices": 24,
+    "stages": 12,
+    "columns": 24,
+    "rows": 1000,
+    "slides": 60,
+    "items": 100,
+    "label": 200,
+    "text": 20000,
+    "json": 262144
+  },
+  "x-go-l-cross-field-rules": [
+    "line_chart.series[].values must have exactly one number per x_labels entry.",
+    "bar_chart.series[].values must have exactly one number per categories entry.",
+    "table.rows[] must have exactly one cell per table.columns entry."
+  ],
+  "$defs": {
+    "plain_text": {
+      "type": "string",
+      "pattern": "^(?![\\s\\S]*<[A-Za-z!/?])(?![\\s\\S]*(?:[jJ][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[aA][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[vV][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[aA][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[sS][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[cC][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[rR][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[iI][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[pP][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*:|[vV][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[bB][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[sS][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[cC][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[rR][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[iI][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[pP][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*:|[lL][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[iI][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[vV][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[eE][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[sS][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[cC][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[rR][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[iI][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[pP][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*:|[dD][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[aA][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[aA][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*:[\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[eE][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[xX][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*\\/[\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[hH][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[tT][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[mM][\\u0000-\\u0020\\u007f-\\u00a0\\u00ad\\u1680\\u2000-\\u200f\\u2028-\\u202f\\u205f-\\u2060\\u3000\\ufeff]*[lL]))[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]*$",
+      "description": "Plain text: no HTML tags, no executable URL schemes, no control characters."
+    },
+    "label": {
+      "$ref": "#/$defs/plain_text",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "label_or_empty": {
+      "$ref": "#/$defs/plain_text",
+      "minLength": 0,
+      "maxLength": 200
+    },
+    "finite_number": {
+      "type": "number",
+      "minimum": -1000000000000000,
+      "maximum": 1000000000000000
+    },
+    "non_negative_number": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1000000000000000
+    },
+    "series": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "values": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/finite_number"
+          }
+        }
+      },
+      "required": [
+        "name",
+        "values"
+      ],
+      "additionalProperties": false
+    },
+    "slice": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "value": {
+          "$ref": "#/$defs/non_negative_number"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "cell": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/finite_number"
+        },
+        {
+          "$ref": "#/$defs/label_or_empty"
+        }
+      ]
+    },
+    "component": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/kpi_card"
+        },
+        {
+          "$ref": "#/$defs/line_chart"
+        },
+        {
+          "$ref": "#/$defs/bar_chart"
+        },
+        {
+          "$ref": "#/$defs/donut_chart"
+        },
+        {
+          "$ref": "#/$defs/funnel_chart"
+        },
+        {
+          "$ref": "#/$defs/table"
+        },
+        {
+          "$ref": "#/$defs/slides"
+        },
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "$ref": "#/$defs/credentials"
+        }
+      ]
+    },
+    "kpi_card": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "kpi_card"
+        },
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "value": {
+          "$ref": "#/$defs/label"
+        },
+        "delta": {
+          "$ref": "#/$defs/label"
+        },
+        "trend": {
+          "enum": [
+            "up",
+            "down",
+            "flat"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "label",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "line_chart": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "line_chart"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "x_labels": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/series"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "x_labels",
+        "series"
+      ],
+      "additionalProperties": false
+    },
+    "bar_chart": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "bar_chart"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        },
+        "series": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/series"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "categories",
+        "series"
+      ],
+      "additionalProperties": false
+    },
+    "donut_chart": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "donut_chart"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "slices": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "$ref": "#/$defs/slice"
+          },
+          "contains": {
+            "properties": {
+              "value": {
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "type",
+        "slices"
+      ],
+      "additionalProperties": false
+    },
+    "funnel_chart": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "funnel_chart"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/$defs/slice"
+          }
+        }
+      },
+      "required": [
+        "type",
+        "stages"
+      ],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "table"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/label"
+              },
+              "type": {
+                "enum": [
+                  "text",
+                  "number"
+                ]
+              }
+            },
+            "required": [
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 1000,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 24,
+            "items": {
+              "$ref": "#/$defs/cell"
+            }
+          }
+        },
+        "filterable": {
+          "type": "boolean"
+        },
+        "sortable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "columns",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "slides": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "slides"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/label"
+              },
+              "body": {
+                "$ref": "#/$defs/plain_text",
+                "minLength": 0,
+                "maxLength": 20000
+              }
+            },
+            "required": [
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "slides"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "content": {
+          "$ref": "#/$defs/plain_text",
+          "minLength": 1,
+          "maxLength": 20000
+        }
+      },
+      "required": [
+        "type",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "credentials": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "credentials"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "#/$defs/label"
+              },
+              "value": {
+                "$ref": "#/$defs/plain_text",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "note": {
+                "$ref": "#/$defs/label"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

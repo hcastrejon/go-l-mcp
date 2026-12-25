@@ -1,0 +1,176 @@
+{
+  "schema": "go-l.dashboard/1",
+  "title": "Acme Analytics: December board update (synthetic data)",
+  "components": [
+    {
+      "type": "kpi_card",
+      "label": "MRR",
+      "value": "$42,000",
+      "delta": "+18% MoM",
+      "trend": "up"
+    },
+    {
+      "type": "kpi_card",
+      "label": "Net revenue retention",
+      "value": "114%",
+      "delta": "+3 pts",
+      "trend": "up"
+    },
+    {
+      "type": "kpi_card",
+      "label": "Monthly churn",
+      "value": "1.9%",
+      "delta": "-0.4 pts",
+      "trend": "down"
+    },
+    {
+      "type": "kpi_card",
+      "label": "Runway",
+      "value": "18 months",
+      "trend": "flat"
+    },
+    {
+      "type": "line_chart",
+      "title": "Monthly recurring revenue (USD thousands)",
+      "x_labels": [
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec"
+      ],
+      "series": [
+        {
+          "name": "MRR",
+          "values": [
+            24,
+            28,
+            32,
+            35.5,
+            38.8,
+            42
+          ]
+        }
+      ]
+    },
+    {
+      "type": "bar_chart",
+      "title": "New customers by channel",
+      "categories": [
+        "Organic",
+        "Partners",
+        "Outbound",
+        "Referrals"
+      ],
+      "series": [
+        {
+          "name": "Q4",
+          "values": [
+            38,
+            21,
+            14,
+            27
+          ]
+        }
+      ]
+    },
+    {
+      "type": "donut_chart",
+      "title": "Revenue by plan",
+      "slices": [
+        {
+          "label": "Starter",
+          "value": 12
+        },
+        {
+          "label": "Growth",
+          "value": 19
+        },
+        {
+          "label": "Enterprise",
+          "value": 11
+        }
+      ]
+    },
+    {
+      "type": "funnel_chart",
+      "title": "Q4 sales funnel",
+      "stages": [
+        {
+          "label": "Leads",
+          "value": 1200
+        },
+        {
+          "label": "Qualified",
+          "value": 460
+        },
+        {
+          "label": "Trials",
+          "value": 180
+        },
+        {
+          "label": "Paid",
+          "value": 64
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "title": "Top accounts",
+      "columns": [
+        {
+          "label": "Account"
+        },
+        {
+          "label": "Plan"
+        },
+        {
+          "label": "MRR (USD)",
+          "type": "number"
+        }
+      ],
+      "rows": [
+        [
+          "Northwind",
+          "Enterprise",
+          4200
+        ],
+        [
+          "Globex",
+          "Growth",
+          1800
+        ],
+        [
+          "Initech",
+          "Growth",
+          1500
+        ]
+      ],
+      "sortable": true
+    },
+    {
+      "type": "slides",
+      "title": "Q1 priorities",
+      "slides": [
+        {
+          "title": "Expand enterprise",
+          "body": "Hire two account executives and launch the enterprise onboarding track."
+        },
+        {
+          "title": "Reduce churn",
+          "body": "Ship usage alerts and a quarterly business review for Growth accounts."
+        },
+        {
+          "title": "Partner channel",
+          "body": "Sign three integration partners in Latin America."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "title": "Notes",
+      "content": "All figures are **synthetic** and for demonstration only."
+    }
+  ]
+}
